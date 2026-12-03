@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACILL STORE | Premium Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b0b0b;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #111;
+    border-bottom: 1px solid #292929;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    color: #d6b36a;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #d6b36a;
+}
+
+.cart {
+    color: #d6b36a;
+    font-weight: 600;
+}
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    background: linear-gradient(90deg, #080808 30%, #00000055),
+    url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600')
+    center/cover;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #d6b36a;
+}
+
+.hero p {
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: #d6b36a;
+    color: #111;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+}
+
+.section-title p {
+    color: #999;
+    margin-top: 10px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product {
+    background: #161616;
+    border: 1px solid #292929;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-7px);
+    border-color: #d6b36a;
+}
+
+.product img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h3 {
+    font-size: 18px;
+}
+
+.product-info p {
+    color: #d6b36a;
+    margin: 12px 0;
+    font-weight: 600;
+}
+
+.product-info button {
+    width: 100%;
+}
+
+.about {
+    text-align: center;
+    background: #141414;
+}
+
+.about p {
+    color: #bbb;
+    max-width: 700px;
+    margin: 20px auto;
+    line-height: 1.9;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    color: #aaa;
+    margin: 15px 0 25px;
+}
+
+.cart-box {
+    background: #161616;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 35px;
+    border: 1px solid #333;
+}
+
+.cart-box h3 {
+    color: #d6b36a;
+    margin-bottom: 15px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    color: #ddd;
+    gap: 10px;
+}
+
+.cart-item button {
+    background: transparent;
+    color: #d6b36a;
+    border: none;
+    cursor: pointer;
+}
+
+.total {
+    border-top: 1px solid #444;
+    padding-top: 15px;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #080808;
+    color: #777;
+    font-size: 13px;
+}
+
+@media(max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ACILL STORE.</div>
+    <nav>
+        <a href="#home">Beranda</a>
+        <a href="#produk">Produk</a>
+        <a href="#about">Tentang</a>
+        <a href="#contact">Kontak</a>
+        <a href="#keranjang" class="cart">
+            Keranjang (<span id="count">0</span>)
+        </a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Temukan Gaya <span>Terbaikmu.</span></h1>
+        <p>
+            Selamat datang di ACILL STORE.
+            Temukan berbagai produk pilihan dengan
+            kualitas terbaik dan harga menarik.
+        </p>
+        <a href="#produk" class="btn">Belanja Sekarang</a>
+    </div>
+</div>
+
+<section id="produk">
+    <div class="section-title">
+        <h2>Produk Pilihan</h2>
+        <p>Koleksi terbaik untuk kebutuhanmu</p>
+    </div>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600">
+            <div class="product-info">
+                <h3>Premium Sneakers</h3>
+                <p>Rp 350.000</p>
+                <button class="btn" onclick="addCart('Premium Sneakers',350000)">
+                    Tambah Keranjang
+                </button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600">
+            <div class="product-info">
+                <h3>Classic Watch</h3>
+                <p>Rp 450.000</p>
+                <button class="btn" onclick="addCart('Classic Watch',450000)">
+                    Tambah Keranjang
+                </button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600">
+            <div class="product-info">
+                <h3>Luxury Bag</h3>
+                <p>Rp 275.000</p>
+                <button class="btn" onclick="addCart('Luxury Bag',275000)">
+                    Tambah Keranjang
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="cart-box" id="keranjang">
+        <h3>Keranjang Belanja</h3>
+        <div id="cart-list">Belum ada produk.</div>
+        <div class="total">
+            Total: <span id="total">Rp 0</span>
+        </div>
+        <br>
+        <button class="btn" onclick="checkout()">
+            Checkout WhatsApp
+        </button>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="section-title">
+        <h2>Tentang Kami</h2>
+    </div>
+    <p>
+        ACILL STORE merupakan toko online yang menyediakan
+        berbagai produk pilihan dengan desain menarik,
+        kualitas terbaik, dan pelayanan yang terpercaya.
+        Kepuasan pelanggan adalah prioritas utama kami.
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <div class="section-title">
+        <h2>Hubungi Kami</h2>
+        <p>Butuh informasi mengenai produk kami?</p>
+    </div>
+    <a href="https://wa.me/6281234567890"
+       class="btn" target="_blank">
+       Hubungi WhatsApp
+    </a>
+</section>
+
+<footer>
+    © 2026 ACILL STORE. All Rights Reserved.
+</footer>
+
+<script>
+let cart = [];
+
+function rupiah(number) {
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0
+    }).format(number);
+}
+
+function addCart(name, price) {
+    cart.push({name, price});
+    renderCart();
+}
+
+function removeCart(index) {
+    cart.splice(index, 1);
+    renderCart();
+}
+
+function renderCart() {
+    const list = document.getElementById('cart-list');
+    const totalElement = document.getElementById('total');
+
+    document.getElementById('count').innerText = cart.length;
+
+    if (cart.length === 0) {
+        list.innerHTML = 'Belum ada produk.';
+    } else {
+        list.innerHTML = cart.map((item, index) => `
+            <div class="cart-item">
+                <span>${item.name} - ${rupiah(item.price)}</span>
+                <button onclick="removeCart(${index})">Hapus</button>
+            </div>
+        `).join('');
+    }
+
+    let total = cart.reduce((sum, item) => sum + item.price, 0);
+    totalElement.innerText = rupiah(total);
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        alert('Keranjang masih kosong!');
+        return;
+    }
+
+    let message = 'Halo, saya ingin memesan:%0A';
+    cart.forEach(item => {
+        message += `- ${item.name}: ${rupiah(item.price)}%0A`;
+    });
+
+    let total = cart.reduce((sum, item) => sum + item.price, 0);
+    message += `%0ATotal: ${rupiah(total)}`;
+
+    // Ganti nomor ini dengan nomor WhatsApp toko kamu
+    window.open(
+        'https://wa.me/6281234567890?text=' + encodeURIComponent(
+            decodeURIComponent(message)
+        ),
+        '_blank'
+    );
+}
+</script>
+
+</body>
+</html>
